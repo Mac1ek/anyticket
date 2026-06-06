@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>AnyTicket - Wydarzenia</title>
+</head>
+<body>
+<h1>Lista wydarzeń</h1>
+
+<div th:if="${isAdmin}">
+    <p>
+        Zalogowano jako: <strong th:text="${username}"></strong>
+    </p>
+
+    <form th:action="@{/logout}" method="post">
+        <button type="submit">Wyloguj</button>
+    </form>
+</div>
+
+<div th:unless="${isAdmin}">
+    <a href="/login">Logowanie administratora</a>
+</div>
+
+<br>
+
+<a href="/cart">Koszyk</a>
+
+<br>
+<br>
+
+<div th:if="${isAdmin}">
+    <a href="/events/new">Dodaj nowe wydarzenie</a>
+</div>
+
+<br>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Tytuł</th>
+        <th>Typ</th>
+        <th>Miejsce</th>
+        <th>Data</th>
+        <th>Cena</th>
+        <th>Dostępne bilety</th>
+        <th>Akcje</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="event : ${events}">
+        <td th:text="${event.id}"></td>
+        <td th:text="${event.title}"></td>
+        <td th:text="${event.type}"></td>
+        <td th:text="${event.place}"></td>
+        <td th:text="${event.eventDate}"></td>
+        <td th:text="${event.price}"></td>
+        <td th:text="${event.availableTickets}"></td>
+        <td>
+            <a th:href="@{/events/{id}(id=${event.id})}">Szczegóły</a>
+
+            <form th:if="${isAdmin}"
+                  th:action="@{/events/{id}/delete(id=${event.id})}"
+                  method="post">
+                <button type="submit">Usuń</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

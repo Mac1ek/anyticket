@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Szczegóły wydarzenia</title>
+</head>
+<body>
+<h1 th:text="${event.title}">Tytuł wydarzenia</h1>
+
+<div th:if="${isAdmin}">
+    <p>
+        Zalogowano jako: <strong th:text="${username}"></strong>
+    </p>
+
+    <form th:action="@{/logout}" method="post">
+        <button type="submit">Wyloguj</button>
+    </form>
+</div>
+
+<div th:unless="${isAdmin}">
+    <a href="/login">Logowanie administratora</a>
+</div>
+
+<p>
+    <strong>Typ:</strong>
+    <span th:text="${event.type}"></span>
+</p>
+
+<p>
+    <strong>Miejsce:</strong>
+    <span th:text="${event.place}"></span>
+</p>
+
+<p>
+    <strong>Data:</strong>
+    <span th:text="${event.eventDate}"></span>
+</p>
+
+<p>
+    <strong>Cena:</strong>
+    <span th:text="${event.price}"></span>
+</p>
+
+<p>
+    <strong>Dostępne bilety:</strong>
+    <span th:text="${event.availableTickets}"></span>
+</p>
+
+<p>
+    <strong>Opis:</strong>
+    <span th:text="${event.description}"></span>
+</p>
+
+<form th:action="@{/cart/add/{eventId}(eventId=${event.id})}" method="post">
+    <button type="submit">Dodaj do koszyka</button>
+</form>
+
+<br>
+
+<a th:href="@{/events/{id}/reservations/new(id=${event.id})}">
+    Zarezerwuj od razu
+</a>
+
+<br>
+<a href="/cart">Przejdź do koszyka</a>
+
+<br>
+<a href="/events">Powrót do listy</a>
+
+</body>
+</html>

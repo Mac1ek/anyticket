@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Koszyk</title>
+</head>
+<body>
+<h1>Koszyk</h1>
+
+<p th:if="${error}" th:text="${error}" style="color:red;"></p>
+
+<div th:if="${#lists.isEmpty(cart)}">
+    <p>Koszyk jest pusty.</p>
+</div>
+
+<table border="1" th:unless="${#lists.isEmpty(cart)}">
+    <thead>
+    <tr>
+        <th>Lp.</th>
+        <th>Wydarzenie</th>
+        <th>Miejsce</th>
+        <th>Data</th>
+        <th>Cena</th>
+        <th>Akcje</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="item, stat : ${cart}">
+        <td th:text="${stat.index + 1}"></td>
+        <td th:text="${item.title}"></td>
+        <td th:text="${item.place}"></td>
+        <td th:text="${item.eventDate}"></td>
+        <td th:text="${item.price}"></td>
+        <td>
+            <form th:action="@{/cart/remove/{index}(index=${stat.index})}" method="post">
+                <button type="submit">Usuń z koszyka</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<div th:unless="${#lists.isEmpty(cart)}">
+    <h2>Dane kupującego</h2>
+
+    <form th:action="@{/cart/checkout}" method="post">
+        <label for="firstName">Imię:</label>
+        <input id="firstName" type="text" name="firstName" required>
+        <br>
+
+        <label for="lastName">Nazwisko:</label>
+        <input id="lastName" type="text" name="lastName" required>
+        <br>
+
+        <label for="email">Email:</label>
+        <input id="email" type="email" name="email" required>
+        <br>
+
+        <button type="submit">Kupuję i płacę</button>
+    </form>
+</div>
+
+<br>
+
+<a href="/events">Powrót do wydarzeń</a>
+
+</body>
+</html>

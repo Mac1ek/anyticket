@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Logowanie administratora</title>
+</head>
+<body>
+<h1>Logowanie administratora</h1>
+
+<p th:if="${error}" th:text="${error}" style="color:red;"></p>
+
+<form th:action="@{/login}" method="post">
+    <label>Login:</label>
+    <input type="text" name="login" required>
+    <br>
+
+    <label>Hasło:</label>
+    <input type="password" name="password" required>
+    <br>
+
+    <button type="submit">Zaloguj</button>
+</form>
+
+<a href="/events">Powrót do listy wydarzeń</a>
+
+</body>
+</html>

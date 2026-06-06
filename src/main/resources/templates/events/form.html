@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dodaj wydarzenie</title>
+</head>
+<body>
+<h1>Dodaj wydarzenie</h1>
+
+<form th:action="@{/events}" th:object="${event}" method="post">
+    <label>Tytuł:</label>
+    <input type="text" th:field="*{title}" required>
+    <br>
+
+    <label>Typ:</label>
+    <input type="text" th:field="*{type}" placeholder="Film / Koncert" required>
+    <br>
+
+    <label>Miejsce:</label>
+    <input type="text" th:field="*{place}" required>
+    <br>
+
+    <label>Data wydarzenia:</label>
+    <input type="datetime-local" th:field="*{eventDate}" required>
+    <br>
+
+    <label>Cena:</label>
+    <input type="number" step="0.01" th:field="*{price}" required>
+    <br>
+
+    <label>Dostępne bilety:</label>
+    <input type="number" th:field="*{availableTickets}" required>
+    <br>
+
+    <label>Opis:</label>
+    <textarea th:field="*{description}"></textarea>
+    <br>
+
+    <button type="submit">Zapisz</button>
+</form>
+
+<a href="/events">Powrót do listy</a>
+
+</body>
+</html>
